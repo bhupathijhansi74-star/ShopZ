@@ -1,6 +1,6 @@
 import axios from 'axios'
 const url="https://localhost:7294/Api/Employee"
-const dummyUrl="https://dummyjson.com"
+const dummyUrl="https://dummyjson.com/products"
 
 
 // export const GetAllEmployees=()=>{
@@ -21,6 +21,7 @@ export const GetById=(id:any)=>{
 }
 export const GetAllImages=()=>{
     return axios.get(dummyUrl).then((res:any)=>{
+        console.log("res",res)
         return res;
     }).catch((error)=>{
         console.log("error",error)

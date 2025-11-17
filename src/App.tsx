@@ -3,6 +3,7 @@ import Home from './Pages/Home'
 import Login from './Pages/Login'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Header from './Components/Header'
+import Cart from './Pages/Cart'
 
 function App() {
  
@@ -15,6 +16,7 @@ function App() {
          <Header />   
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path='/cart' element={<Cart/>}/>
       </Routes>
       
       </BrowserRouter>
