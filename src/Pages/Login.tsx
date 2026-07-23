@@ -3,6 +3,7 @@ import { ErrorMessage, Formik, Field, Form } from 'formik';
 import TextField from "@mui/material/TextField";
 import * as Yup from 'yup';
 import {useNavigate } from 'react-router-dom';
+import { loginUser } from '../Service/MasterService';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -17,6 +18,17 @@ const Login = () => {
     Password: Yup.string().required("Password is Required")
   })
   const handleSubmit = (values: any) => {
+    const loginData={
+      Email: values.Email,
+      Password: values.Password
+    }
+   loginUser(loginData).then((res:any)=>{
+    console.log("res",res)
+    if(res?.status==200){
+      navigate("/home")
+    }
+   })
+  
   navigate("/home")
     console.log("valuessss", values)
   }

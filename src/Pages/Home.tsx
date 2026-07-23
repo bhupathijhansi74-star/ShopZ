@@ -12,7 +12,7 @@ const Home = () => {
     console.log("cartttttttttttttt", cart)
     const GetAllImgesData = () => {
         GetAllImages().then((res: any) => {
-            setData(res && res?.data?.products)
+            setData(res && res?.data?.products) 
         })
     }
     // const [firstItem] = data;  // array destructuring
@@ -26,7 +26,7 @@ const Home = () => {
     };
     const handleChange = (e: any) => {
         const { name, value } = e?.target ?? {};
-        setSearchValue(value);
+        setSearchValue(value); 
         const filtered = data?.filter((item: any) => {
             const { title } = item ?? {};
             return title?.includes?.(value?.toLowerCase());

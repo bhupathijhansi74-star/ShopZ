@@ -2,11 +2,14 @@ import { Field, Formik, Form, ErrorMessage } from 'formik'
 import { Box, Button, TextField, Paper } from '@mui/material'
 import * as Yup from 'yup';
 import { useNavigate } from 'react-router-dom';
-import { Adduser, encrypt } from '../Service/MasterService';
+import { Adduser, encrypt, GetAllUsers } from '../Service/MasterService';
 import { ToastContainer, toast } from 'react-toastify';
+import { useEffect, useState } from 'react';
 
 const Registration = () => {
   const navigate = useNavigate();
+  const [Getalluserdata, setGetalluserdata] = useState<any>([])
+  console.log("Getalluserdata", Getalluserdata)
   const initialValues = {
     firstName: "",
     lastName: "",
@@ -23,7 +26,15 @@ const Registration = () => {
     Mobile: Yup.string().required("Mobile Number is Required").min(10, "min ten is required").max(10, "max ten is required"),
     password: Yup.string().required("Password is Required")
   })
+  useEffect(() => {
+    GetAllUsers().then((res: any) => {
+      setGetalluserdata(res?.data)
+    })
+
+  }, [])
   const handleSubmit = (values: any) => {
+    const response = GetAllUsers()
+    console.log("response", response)
     if (values.email == "jhansi@arbapro.com") {
       toast("This email is already registered. Please use a different email address.")
       return;
@@ -37,8 +48,16 @@ const Registration = () => {
       PasswordHash: hashPassword,
       Role: "User"
     };
-    Adduser(userData ).then((res: any) => {
+    Adduser(userData).then((res: any) => {
       console.log("res", res)
+      if (Getalluserdata.some((user: any) => user?.email === values.email)) {
+        toast("This email is already registered. Please use a different email address.")
+        return;
+      }
+      if (Getalluserdata.some((user: any) => user?.phone === values.Mobile)) {
+        toast("This Phone Number is already registered. Please use a different phone number.")
+        return;
+      }
       if (res?.status == 200) {
         console.log("restoast", res?.data?.message)
         toast.success(res?.data?.message);
@@ -82,6 +101,7 @@ const Registration = () => {
                   required
                   name="firstName"
                   label="First Name"
+                  inputProps={{ maxLength: 15 }}
                   variant="standard"
                   fullWidth
                 />
@@ -91,6 +111,7 @@ const Registration = () => {
                   required
                   name="lastName"
                   label="Last Name"
+                  inputProps={{ maxLength: 15 }}
                   variant="standard"
                   fullWidth
                 />
@@ -112,6 +133,7 @@ const Registration = () => {
                   required
                   name="Mobile"
                   label="Mobile Number"
+                  inputProps={{ maxLength: 10 }}
                   type="tel"
                   variant="standard"
                   fullWidth
@@ -124,6 +146,7 @@ const Registration = () => {
                   name="password"
                   label="Password"
                   type="password"
+                  inputProps={{ maxLength: 10 }}
                   variant="standard"
                   fullWidth
                 />
